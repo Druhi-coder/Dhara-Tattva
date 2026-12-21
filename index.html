@@ -7,7 +7,7 @@
   <meta name="description" content="Dhara Tattva, founded by Druhi Sarupria in Udaipur, manages organic waste to craft handmade incense cones, incense sticks, organic manure, and 1-of-1 limited edition paper sculptures while empowering rural women with education and 1kg wheat support." />
   <meta name="author" content="Druhi Sarupria" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://dhara-tattva.vercel.app/" />
+  <link rel="canonical" href="https://impartial-banana-zhm6w9.mystrikingly.com/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dhara Tattva" />
@@ -55,7 +55,7 @@
     h1, h2, h3, .brand-name { font-family: 'Padauk', sans-serif; }
     button, .btn { font-family: 'Montserrat', sans-serif; }
 
-    /* Sticky White Minimal Navbar (matches Strikingly s5Theme) */
+    /* Sticky White Minimal Navbar */
     header {
       position: sticky;
       top: 0;
@@ -152,10 +152,8 @@
       transition: background 0.2s;
     }
     .btn:hover { background: var(--bronze-hover); }
-    .btn-forest { background: var(--forest); }
-    .btn-forest:hover { background: #173323; }
 
-    /* Media alternating rows (Home pillars) */
+    /* Media alternating rows */
     .media-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -173,7 +171,7 @@
     }
     .media-row h3 { font-size: 1.75rem; margin-bottom: 12px; color: #ffffff; }
 
-    /* Product & Portfolio Grids */
+    /* Product Grids */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -238,6 +236,7 @@
       font: inherit;
     }
     .form-status { margin-top: 12px; font-size: 0.9rem; font-weight: 600; color: var(--forest); }
+    .honeypot { display: none !important; }
 
     /* Banner headers for sub-pages */
     .page-banner {
@@ -478,7 +477,12 @@
     <div class="section section-cream">
       <div class="form-box">
         <h3 style="margin-bottom:18px;">Get Involved Form</h3>
-        <form onsubmit="handleForm(event, 'involved-status')">
+        <form onsubmit="handleForm(event, 'involved-status')" enctype="multipart/form-data">
+          <input type="hidden" name="access_key" value="d3fa28bd-49de-48c3-bf2a-bddb0ad90f73" />
+          <input type="hidden" name="subject" value="Dhara Tattva — Get Involved / Pre-Order" />
+          <input type="hidden" name="from_name" value="Dhara Tattva Website" />
+          <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" />
+
           <div class="form-group">
             <label>Interest</label>
             <select name="interest">
@@ -492,7 +496,7 @@
           <div class="form-group"><label>Email</label><input type="email" name="email" required /></div>
           <div class="form-group"><label>Message / Details</label><textarea name="message" rows="4" required></textarea></div>
           <button class="btn" type="submit">Submit</button>
-          <p id="involved-status" class="form-status"></p>
+          <p id="involved-status" class="form-status" role="status"></p>
         </form>
       </div>
     </div>
@@ -508,11 +512,16 @@
       <div class="form-box">
         <h3 style="margin-bottom:18px;">Website Improvement Survey</h3>
         <form onsubmit="handleForm(event, 'feedback-status')">
+          <input type="hidden" name="access_key" value="0f4d839a-8746-4572-98dd-a0c3f1272f09" />
+          <input type="hidden" name="subject" value="Dhara Tattva — Website Feedback" />
+          <input type="hidden" name="from_name" value="Dhara Tattva Website" />
+          <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" />
+
           <div class="form-group"><label>Name</label><input type="text" name="name" required /></div>
           <div class="form-group"><label>Email</label><input type="email" name="email" required /></div>
           <div class="form-group"><label>Suggestions / New Ideas</label><textarea name="message" rows="4" required></textarea></div>
           <button class="btn" type="submit">Submit Feedback</button>
-          <p id="feedback-status" class="form-status"></p>
+          <p id="feedback-status" class="form-status" role="status"></p>
         </form>
       </div>
     </div>
@@ -581,11 +590,30 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function handleForm(e, statusId) {
+    async function handleForm(e, statusId) {
       e.preventDefault();
-      document.getElementById(statusId).textContent =
-        'Submission captured. Wire your Web3Forms key to forward directly to dharatattva@gmail.com.';
-      e.target.reset();
+      const form = e.target;
+      const status = document.getElementById(statusId);
+      const data = new FormData(form);
+
+      status.textContent = 'Sending...';
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: data
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          status.textContent = 'Sent! We will reply via dharatattva@gmail.com.';
+          form.reset();
+        } else {
+          status.textContent = result.message || 'Could not send. Please try again.';
+        }
+      } catch (err) {
+        status.textContent = 'Network error. Please try again or email dharatattva@gmail.com.';
+      }
     }
   </script>
 </body>
